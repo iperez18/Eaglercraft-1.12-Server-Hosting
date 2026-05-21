@@ -1,0 +1,78 @@
+---- Minecraft Crash Report ----
+// You're mean.
+
+Time: 5/19/26, 3:36 PM
+Description: Exception ticking world
+
+java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(Unknown Source)
+	at java.base/java.util.ArrayList$Itr.next(Unknown Source)
+	at net.minecraft.server.v1_12_R1.PlayerChunkMap$3.a(PlayerChunkMap.java:72)
+	at net.minecraft.server.v1_12_R1.PlayerChunkMap$3.computeNext(PlayerChunkMap.java:99)
+	at com.google.common.collect.AbstractIterator.tryToComputeNext(AbstractIterator.java:145)
+	at com.google.common.collect.AbstractIterator.hasNext(AbstractIterator.java:140)
+	at net.minecraft.server.v1_12_R1.WorldServer.j(WorldServer.java:488)
+	at net.minecraft.server.v1_12_R1.WorldServer.doTick(WorldServer.java:328)
+	at net.minecraft.server.v1_12_R1.MinecraftServer.D(MinecraftServer.java:905)
+	at net.minecraft.server.v1_12_R1.DedicatedServer.D(DedicatedServer.java:423)
+	at net.minecraft.server.v1_12_R1.MinecraftServer.C(MinecraftServer.java:774)
+	at net.minecraft.server.v1_12_R1.MinecraftServer.run(MinecraftServer.java:666)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Server thread
+Stacktrace:
+	at java.base/java.util.ArrayList$Itr.checkForComodification(Unknown Source)
+	at java.base/java.util.ArrayList$Itr.next(Unknown Source)
+	at net.minecraft.server.v1_12_R1.PlayerChunkMap$3.a(PlayerChunkMap.java:72)
+	at net.minecraft.server.v1_12_R1.PlayerChunkMap$3.computeNext(PlayerChunkMap.java:99)
+	at com.google.common.collect.AbstractIterator.tryToComputeNext(AbstractIterator.java:145)
+	at com.google.common.collect.AbstractIterator.hasNext(AbstractIterator.java:140)
+	at net.minecraft.server.v1_12_R1.WorldServer.j(WorldServer.java:488)
+	at net.minecraft.server.v1_12_R1.WorldServer.doTick(WorldServer.java:328)
+
+-- Affected level --
+Details:
+	Level name: world
+	All players: 0 total; []
+	Chunk stats: ServerChunkCache: 121 Drop: 0
+	Level seed: 4275810179184510208
+	Level generator: ID 00 - default, ver 1. Features enabled: true
+	Level generator options: 
+	Level spawn location: World: (244,64,256), Chunk: (at 4,4,0 in 15,16; contains blocks 240,0,256 to 255,255,271), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,0,0 to 511,255,511)
+	Level time: 286497 game time, 188547 day time
+	Level dimension: 0
+	Level storage version: 0x04ABD - Anvil
+	Level weather: Rain time: 126019 (now: false), thunder time: 56233 (now: false)
+	Level game mode: Game mode: survival (ID 0). Hardcore: false. Cheats: false
+Stacktrace:
+	at net.minecraft.server.v1_12_R1.MinecraftServer.D(MinecraftServer.java:905)
+	at net.minecraft.server.v1_12_R1.DedicatedServer.D(DedicatedServer.java:423)
+	at net.minecraft.server.v1_12_R1.MinecraftServer.C(MinecraftServer.java:774)
+	at net.minecraft.server.v1_12_R1.MinecraftServer.run(MinecraftServer.java:666)
+	at java.base/java.lang.Thread.run(Unknown Source)
+
+-- System Details --
+Details:
+	Minecraft Version: 1.12.2
+	Operating System: Linux (amd64) version 6.8.0-1044-azure
+	Java Version: 11.0.16, Oracle Corporation
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
+	Memory: 261369344 bytes (249 MB) / 438304768 bytes (418 MB) up to 2084569088 bytes (1988 MB)
+	JVM Flags: 0 total; 
+	IntCache: cache: 7, tcache: 1, allocated: 12, tallocated: 94
+	CraftBukkit Information: 
+   Running: Paper version git-Paper-1620 (MC: 1.12.2) (Implementing API version 1.12.2-R0.1-SNAPSHOT) false
+   Plugins: {}
+   Warnings: DEFAULT
+   Reload Count: 0
+   Threads: { TIMED_WAITING Common-Cleaner: [java.base@11.0.16/java.lang.Object.wait(Native Method), java.base@11.0.16/java.lang.ref.ReferenceQueue.remove(Unknown Source), java.base@11.0.16/jdk.internal.ref.CleanerImpl.run(Unknown Source), java.base@11.0.16/java.lang.Thread.run(Unknown Source), java.base@11.0.16/jdk.internal.misc.InnocuousThread.run(Unknown Source)], WAITING Chunk I/O Executor Thread-2: [java.base@11.0.16/jdk.internal.misc.Unsafe.park(Native Method), java.base@11.0.16/java.util.concurrent.locks.LockSupport.park(Unknown Source), java.base@11.0.16/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source), java.base@11.0.16/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], WAITING Finalizer: [java.base@11.0.16/java.lang.Object.wait(Native Method), java.base@11.0.16/java.lang.ref.ReferenceQueue.remove(Unknown Source), java.base@11.0.16/java.lang.ref.ReferenceQueue.remove(Unknown Source), java.base@11.0.16/java.lang.ref.Finalizer$FinalizerThread.run(Unknown Source)], RUNNABLE Signal Dispatcher: [], TIMED_WAITING Log4j2-TF-4-AsyncLogger[AsyncContext@48cf768c]-3: [java.base@11.0.16/jdk.internal.misc.Unsafe.park(Native Method), java.base@11.0.16/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source), java.base@11.0.16/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(Unknown Source), app//com.lmax.disruptor.TimeoutBlockingWaitStrategy.waitFor(TimeoutBlockingWaitStrategy.java:38), app//com.lmax.disruptor.ProcessingSequenceBarrier.waitFor(ProcessingSequenceBarrier.java:56), app//com.lmax.disruptor.BatchEventProcessor.processEvents(BatchEventProcessor.java:159), app//com.lmax.disruptor.BatchEventProcessor.run(BatchEventProcessor.java:125), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], TIMED_WAITING Timer-0: [java.base@11.0.16/java.lang.Object.wait(Native Method), java.base@11.0.16/java.util.TimerThread.mainLoop(Unknown Source), java.base@11.0.16/java.util.TimerThread.run(Unknown Source)], TIMED_WAITING Snooper Timer: [java.base@11.0.16/java.lang.Object.wait(Native Method), java.base@11.0.16/java.util.TimerThread.mainLoop(Unknown Source), java.base@11.0.16/java.util.TimerThread.run(Unknown Source)], RUNNABLE DestroyJavaVM: [], TIMED_WAITING Thread-1: [java.base@11.0.16/java.lang.Thread.sleep(Native Method), app//net.minecraft.server.v1_12_R1.MinecraftServer.stop(MinecraftServer.java:497), app//org.bukkit.craftbukkit.v1_12_R1.util.ServerShutdownThread.run(ServerShutdownThread.java:18)], WAITING Craft Async Scheduler Management Thread: [java.base@11.0.16/jdk.internal.misc.Unsafe.park(Native Method), java.base@11.0.16/java.util.concurrent.locks.LockSupport.park(Unknown Source), java.base@11.0.16/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source), java.base@11.0.16/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], RUNNABLE Server thread: [java.base@11.0.16/java.lang.Thread.dumpThreads(Native Method), java.base@11.0.16/java.lang.Thread.getAllStackTraces(Unknown Source), app//org.bukkit.craftbukkit.v1_12_R1.CraftCrashReport.call(CraftCrashReport.java:30), app//net.minecraft.server.v1_12_R1.CrashReportSystemDetails.a(SourceFile:78), app//net.minecraft.server.v1_12_R1.CrashReport.h(CrashReport.java:128), app//net.minecraft.server.v1_12_R1.CrashReport.<init>(CrashReport.java:35), app//net.minecraft.server.v1_12_R1.CrashReport.a(CrashReport.java:322), app//net.minecraft.server.v1_12_R1.MinecraftServer.D(MinecraftServer.java:910), app//net.minecraft.server.v1_12_R1.DedicatedServer.D(DedicatedServer.java:423), app//net.minecraft.server.v1_12_R1.MinecraftServer.C(MinecraftServer.java:774), app//net.minecraft.server.v1_12_R1.MinecraftServer.run(MinecraftServer.java:666), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], RUNNABLE Netty Epoll Server IO #2: [app//io.netty.channel.epoll.Native.epollWait0(Native Method), app//io.netty.channel.epoll.Native.epollWait(Native.java:114), app//io.netty.channel.epoll.EpollEventLoop.epollWait(EpollEventLoop.java:235), app//io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:252), app//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:884), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], TIMED_WAITING Paper Watchdog Thread: [java.base@11.0.16/java.lang.Thread.sleep(Native Method), app//org.spigotmc.WatchdogThread.run(WatchdogThread.java:138)], RUNNABLE Netty Epoll Server IO #1: [app//io.netty.channel.epoll.Native.epollWait0(Native Method), app//io.netty.channel.epoll.Native.epollWait(Native.java:114), app//io.netty.channel.epoll.EpollEventLoop.epollWait(EpollEventLoop.java:235), app//io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:252), app//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:884), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], TIMED_WAITING Server Infinisleeper: [java.base@11.0.16/java.lang.Thread.sleep(Native Method), app//net.minecraft.server.v1_12_R1.DedicatedServer$1.run(DedicatedServer.java:60)], TIMED_WAITING User Authenticator #3: [java.base@11.0.16/jdk.internal.misc.Unsafe.park(Native Method), java.base@11.0.16/java.util.concurrent.locks.LockSupport.parkNanos(Unknown Source), java.base@11.0.16/java.util.concurrent.SynchronousQueue$TransferStack.awaitFulfill(Unknown Source), java.base@11.0.16/java.util.concurrent.SynchronousQueue$TransferStack.transfer(Unknown Source), java.base@11.0.16/java.util.concurrent.SynchronousQueue.poll(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], RUNNABLE Netty Epoll Server IO #3: [app//io.netty.channel.epoll.Native.epollWait0(Native Method), app//io.netty.channel.epoll.Native.epollWait(Native.java:114), app//io.netty.channel.epoll.EpollEventLoop.epollWait(EpollEventLoop.java:235), app//io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:252), app//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:884), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], TIMED_WAITING ObjectCleanerThread: [java.base@11.0.16/java.lang.Object.wait(Native Method), java.base@11.0.16/java.lang.ref.ReferenceQueue.remove(Unknown Source), app//io.netty.util.internal.ObjectCleaner$1.run(ObjectCleaner.java:54), app//io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], WAITING Paper Async Task Handler Thread - 0: [java.base@11.0.16/jdk.internal.misc.Unsafe.park(Native Method), java.base@11.0.16/java.util.concurrent.locks.LockSupport.park(Unknown Source), java.base@11.0.16/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source), java.base@11.0.16/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], RUNNABLE Server console handler: [java.base@11.0.16/java.io.FileInputStream.read0(Native Method), java.base@11.0.16/java.io.FileInputStream.read(Unknown Source), app//org.jline.terminal.impl.AbstractPty$PtyInputStream.read(AbstractPty.java:65), app//org.jline.utils.NonBlockingInputStream.read(NonBlockingInputStream.java:62), app//org.jline.utils.NonBlocking$NonBlockingInputStreamReader.read(NonBlocking.java:168), app//org.jline.utils.NonBlockingReader.read(NonBlockingReader.java:57), app//org.jline.keymap.BindingReader.readCharacter(BindingReader.java:133), app//org.jline.keymap.BindingReader.readBinding(BindingReader.java:110), app//org.jline.keymap.BindingReader.readBinding(BindingReader.java:61), app//org.jline.reader.impl.LineReaderImpl.readBinding(LineReaderImpl.java:786), app//org.jline.reader.impl.LineReaderImpl.readLine(LineReaderImpl.java:558), app//org.jline.reader.impl.LineReaderImpl.readLine(LineReaderImpl.java:404), app//net.minecrell.terminalconsole.SimpleTerminalConsole.readCommands(SimpleTerminalConsole.java:157), app//net.minecrell.terminalconsole.SimpleTerminalConsole.start(SimpleTerminalConsole.java:140), app//net.minecraft.server.v1_12_R1.DedicatedServer$2.run(DedicatedServer.java:77)], TIMED_WAITING File IO Thread: [java.base@11.0.16/java.lang.Thread.sleep(Native Method), app//net.minecraft.server.v1_12_R1.FileIOThread.c(FileIOThread.java:55), app//net.minecraft.server.v1_12_R1.FileIOThread.run(FileIOThread.java:28), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], RUNNABLE Netty Epoll Server IO #0: [app//io.netty.channel.epoll.Native.epollWait0(Native Method), app//io.netty.channel.epoll.Native.epollWait(Native.java:114), app//io.netty.channel.epoll.EpollEventLoop.epollWait(EpollEventLoop.java:235), app//io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:252), app//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:884), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], WAITING Chunk I/O Executor Thread-1: [java.base@11.0.16/jdk.internal.misc.Unsafe.park(Native Method), java.base@11.0.16/java.util.concurrent.locks.LockSupport.park(Unknown Source), java.base@11.0.16/java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(Unknown Source), java.base@11.0.16/java.util.concurrent.LinkedBlockingQueue.take(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.getTask(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source), java.base@11.0.16/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source), java.base@11.0.16/java.lang.Thread.run(Unknown Source)], RUNNABLE Reference Handler: [java.base@11.0.16/java.lang.ref.Reference.waitForReferencePendingList(Native Method), java.base@11.0.16/java.lang.ref.Reference.processPendingReferences(Unknown Source), java.base@11.0.16/java.lang.ref.Reference$ReferenceHandler.run(Unknown Source)], WAITING SIGHUP handler: [java.base@11.0.16/java.lang.Object.wait(Native Method), java.base@11.0.16/java.lang.Thread.join(Unknown Source), java.base@11.0.16/java.lang.Thread.join(Unknown Source), java.base@11.0.16/java.lang.ApplicationShutdownHooks.runHooks(Unknown Source), java.base@11.0.16/java.lang.ApplicationShutdownHooks$1.run(Unknown Source), java.base@11.0.16/java.lang.Shutdown.runHooks(Unknown Source), java.base@11.0.16/java.lang.Shutdown.exit(Unknown Source), java.base@11.0.16/java.lang.Terminator$1.handle(Unknown Source), java.base@11.0.16/jdk.internal.misc.Signal$1.run(Unknown Source), java.base@11.0.16/java.lang.Thread.run(Unknown Source)],}
+   
+	Profiler Position: N/A (disabled)
+	Player Count: 0 / 20; []
+	Is Modded: Definitely; Server brand changed to 'Paper'
+	Type: Dedicated Server (map_server.txt)
